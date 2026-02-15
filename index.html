@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midnight Amethyst 💜</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #2E003E, #5E17EB, #2E003E);
+    color: #F3E8FF;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Sections */
+section {
+    padding: 80px 20px;
+}
+
+/* Titles */
+h1 {
+    font-size: 3rem;
+    margin-bottom: 40px;
+    color: #C77DFF;
+}
+
+/* Floating hearts */
+.heart-float {
+    position: fixed;
+    bottom: -50px;
+    color: #C77DFF;
+    font-size: 20px;
+    animation: floatUp 8s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 0.7; }
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Clickable heart */
+#mainHeart {
+    font-size: 80px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+#mainHeart:hover {
+    transform: scale(1.1);
+}
+
+/* Letter */
+#letter {
+    display: none;
+    margin: 30px auto 50px;
+    background: #9d4edd;
+    color: #fff;
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 500px;
+    font-size: 18px;
+}
+
+/* Memories images */
+#memories {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.memories-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.memory-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 180px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.memory-card img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 2px solid #C77DFF;
+}
+
+.memory-card p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.memory-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #C77DFF;
+}
+
+/* Flying key */
+#key {
+    position: fixed;
+    font-size: 40px;
+    pointer-events: none;
+    opacity: 0;
+    transition: transform 1s ease, opacity 0.5s ease;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Landing / Heart Section -->
+<section id="landing">
+    <h1>HAPPY VALENTINE'S MY CLOVERRR 🍀🥰💜</h1>
+    <p>Unlockkk my heartttt 😱💜</p>
+    <div id="mainHeart">💜</div>
+    <div id="letter">
+        <p>Thank you for making each of my days brighter and warmer.<br>
+         Your smile, your laughter, and the little things you do make every moment with you magical. I cherish every memory with you and can’t wait for all the ones still to come. You will always be my clover. hihi to many more moments with u.. 🥰</p>
+    </div>
+</section>
+
+<!-- Memories Section -->
+<section id="memories">
+    <h1>✨ Our Memories ✨</h1>
+
+    <div class="memories-container">
+        <div class="memory-card">
+            <img src="MemoryOne.jpg" alt="Memory 1">
+            <p>Your first Birthday with me 🎂</p>
+        </div>
+        <div class="memory-card">
+            <img src="MemoryTwo.jpg" alt="Memory 2">
+            <p>Our first video call and christmas gift 🎁 </p>
+        </div>
+        <div class="memory-card">
+            <img src="MemoryThree.jpg" alt="Memory 3">
+            <p>Us with angel 💜</p>
+        </div>
+    </div>
+</section>
+
+<!-- Music -->
+<audio id="loveSong" src="SongForU.mp3"></audio>
+
+<!-- Flying Key -->
+<div id="key">🗝️</div>
+
+<script>
+/* Floating hearts */
+function createFloatingHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart-float");
+    heart.innerText = "💜";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createFloatingHeart, 500);
+
+/* Click main heart to reveal letter, memories, and play music */
+const mainHeart = document.getElementById("mainHeart");
+const letter = document.getElementById("letter");
+const memories = document.getElementById("memories");
+const loveSong = document.getElementById("loveSong");
+const key = document.getElementById("key");
+
+mainHeart.addEventListener("click", () => {
+    // Start key animation from bottom-left corner
+    key.style.opacity = 1;
+    key.style.left = "0px";
+    key.style.top = window.innerHeight + "px";
+
+    const heartRect = mainHeart.getBoundingClientRect();
+    const keyX = heartRect.left + heartRect.width / 2 - 20; // center of heart
+    const keyY = heartRect.top + heartRect.height / 2 - 20;
+
+    key.style.transform = `translate(${keyX}px, ${keyY - window.innerHeight}px)`;
+
+    // After animation ends, reveal letter and memories
+    setTimeout(() => {
+        key.style.opacity = 0;
+        letter.style.display = "block";
+        memories.style.opacity = 1;
+        loveSong.play();
+        mainHeart.style.transform = "scale(1.2)";
+        setTimeout(() => mainHeart.style.transform = "scale(1)", 300);
+    }, 1000); // match 1s animation
+});
+</script>
+
+</body>
+</html>
